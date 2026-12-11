@@ -1,6 +1,5 @@
 // ===== قايمة الفواتير وتفاصيلها =====
 // بيعتمد على الدوال والمتغيرات اللي في app.js: api, esc, money, isAdmin, $
-// ملاحظة: الملف ده بيتحمّل قبل app.js، فممنوع يستخدم $ في الكود اللي بيتنفذ فوراً.
 
 const PAYMENT_LABEL = (t) => (t === "Credit" ? "آجل" : "نقدي");
 
@@ -99,17 +98,17 @@ function returnsHtml(list) {
 }
 
 function closeInvoice() {
-  document.getElementById("invoiceModal").hidden = true;
+  $("invoiceModal").hidden = true;
 }
 
-// ===== الأحداث (بـ document.getElementById عشان الملف ده بيتحمّل قبل app.js) =====
-document.getElementById("invoicesTable").addEventListener("click", (e) => {
+// ===== الأحداث =====
+$("invoicesTable").addEventListener("click", (e) => {
   const tr = e.target.closest("tr[data-invoice]");
   if (tr) openInvoice(tr.dataset.invoice);
 });
 
-document.getElementById("closeInvoice").addEventListener("click", closeInvoice);
+$("closeInvoice").addEventListener("click", closeInvoice);
 
-document.getElementById("invoiceModal").addEventListener("click", (e) => {
+$("invoiceModal").addEventListener("click", (e) => {
   if (e.target.id === "invoiceModal") closeInvoice();
 });
