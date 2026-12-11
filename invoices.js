@@ -10,6 +10,14 @@ const formatDate = (ts) =>
     timeStyle: "short",
   });
 
+/** رقم الفاتورة اللي بيتعرض: الرقم المحلي، أو آخر جزء من المعرّف لو الفاتورة قديمة */
+const invoiceNumber = (inv) => {
+  if (inv.no !== null && inv.no !== undefined) return inv.no;
+  const parts = String(inv.ref ?? "").split("-");
+  const last = parts[parts.length - 1];
+  return /^\d+$/.test(last) ? last : inv.ref ?? "";
+};
+
 /** بيتنادى من app.js بعد ما التقرير يتحمّل */
 async function loadInvoices(from, to) {
   const box = $("invoicesTable");
@@ -22,7 +30,7 @@ async function loadInvoices(from, to) {
       ? rows.map((r) => `
           <tr class="clickable" data-invoice="${esc(r.id)}">
             <td>${esc(formatDate(r.date))}</td>
-            <td>${esc(r.ref)}</td>
+            <td>${esc(invoiceNumber(r))}</td>
             <td>${esc(r.customer)}</td>
             <td>${PAYMENT_LABEL(r.paymentType)}</td>
             <td>${money(r.total)}</td>
@@ -50,7 +58,7 @@ async function openInvoice(id) {
     const { invoice: inv, items, returns } = await api("invoice", { id });
 
     $("invoiceDetail").innerHTML = `
-      <h2>فاتورة ${esc(inv.ref || "")}</h2>
+      <h2>فاتورة ${esc(invoiceNumber(inv))}</h2>
       <div class="inv-meta">
         <span><b>التاريخ:</b> ${esc(formatDate(inv.date))}</span>
         <span><b>العميل:</b> ${esc(inv.customer)}</span>
@@ -101,14 +109,16 @@ function closeInvoice() {
   $("invoiceModal").hidden = true;
 }
 
-// ===== الأحداث =====
-$("invoicesTable").addEventListener("click", (e) => {
-  const tr = e.target.closest("tr[data-invoice]");
-  if (tr) openInvoice(tr.dataset.invoice);
-});
+// ===== الأحداث: بتتربط بعد ما الصفحة كلها (و app.js) تتحمّل =====
+document.addEventListener("DOMContentLoaded", () => {
+  $("invoicesTable").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-invoice]");
+    if (tr) openInvoice(tr.dataset.invoice);
+  });
 
-$("closeInvoice").addEventListener("click", closeInvoice);
+  $("closeInvoice").addEventListener("click", closeInvoice);
 
-$("invoiceModal").addEventListener("click", (e) => {
-  if (e.target.id === "invoiceModal") closeInvoice();
+  $("invoiceModal").addEventListener("click", (e) => {
+    if (e.target.id === "invoiceModal") closeInvoice();
+  });
 });
