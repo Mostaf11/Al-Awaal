@@ -143,6 +143,7 @@ async function loadReport(from, to) {
     renderSummary(data.summary);
     renderDays(data.byDay);
     renderTop(data.topProducts);
+    if (typeof loadInvoices === "function") loadInvoices(from, to);
   } catch (err) {
     $("reportMsg").textContent = err.message;
   }

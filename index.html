@@ -63,6 +63,9 @@
 
         <h2>أكتر الأصناف مبيعاً</h2>
         <div class="table-wrap"><table id="topTable"></table></div>
+
+        <h2>الفواتير <span class="hint">(اضغط على فاتورة عشان تشوف تفاصيلها)</span></h2>
+        <div class="table-wrap"><table id="invoicesTable"></table></div>
       </section>
 
       <!-- ===== المنتجات (المدير) ===== -->
@@ -80,7 +83,7 @@
             <label>حد إعادة الطلب<input id="pMin" type="number" step="0.001" min="0" /></label>
             <div class="row">
               <button type="submit" class="btn primary">حفظ</button>
-              <button type="button" id="productReset" class="btn ghost">جديد</button>
+              <button type="button" id="productReset" class="btn ghost-dark">جديد</button>
             </div>
             <p id="productMsg" class="msg"></p>
           </form>
@@ -128,6 +131,15 @@
     </main>
   </div>
 
+  <!-- ===== نافذة تفاصيل الفاتورة ===== -->
+  <div id="invoiceModal" class="modal" hidden>
+    <div class="modal-box card">
+      <button id="closeInvoice" class="close-x">إغلاق ✕</button>
+      <div id="invoiceDetail"></div>
+    </div>
+  </div>
+
+  <script src="invoices.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
